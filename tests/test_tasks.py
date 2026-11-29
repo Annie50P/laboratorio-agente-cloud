@@ -41,6 +41,19 @@ class TestTasks(unittest.TestCase):
 
         self.assertEqual([tarea["id"] for tarea in tareas], [1, 3])
 
+    def test_agregar_tarea_despues_de_eliminar_conserva_ids_unicos(self):
+        tareas = []
+        agregar_tarea(tareas, "Primera", "Estudio")
+        agregar_tarea(tareas, "Segunda", "Estudio")
+        agregar_tarea(tareas, "Tercera", "Estudio")
+        eliminar_tarea(tareas, 1)
+
+        nueva = agregar_tarea(tareas, "Cuarta", "Estudio")
+
+        self.assertEqual([tarea["id"] for tarea in tareas], [2, 3, 4])
+        self.assertIs(completar_tarea(tareas, 4), nueva)
+        self.assertTrue(nueva["completada"])
+
     def test_pendientes_filtra_por_categoria_sin_distinguir_mayusculas(self):
         tareas = []
         estudio = agregar_tarea(tareas, "Leer", "Estudio")
