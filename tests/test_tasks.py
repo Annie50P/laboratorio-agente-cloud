@@ -1,5 +1,5 @@
 import unittest
-from tasks import agregar_tarea, completar_tarea, pendientes
+from tasks import agregar_tarea, completar_tarea, eliminar_tarea, pendientes
 
 
 class TestTasks(unittest.TestCase):
@@ -19,6 +19,27 @@ class TestTasks(unittest.TestCase):
         agregar_tarea(tareas, "Practicar", "Estudio")
         completar_tarea(tareas, 1)
         self.assertEqual(pendientes(tareas), [])
+
+    def test_eliminar_tarea(self):
+        tareas = []
+        tarea = agregar_tarea(tareas, "Practicar", "Estudio")
+
+        self.assertIs(eliminar_tarea(tareas, 1), tarea)
+        self.assertEqual(tareas, [])
+
+    def test_eliminar_tarea_id_inexistente(self):
+        with self.assertRaisesRegex(ValueError, "^Tarea no encontrada$"):
+            eliminar_tarea([], 1)
+
+    def test_eliminar_tarea_conserva_ids(self):
+        tareas = []
+        agregar_tarea(tareas, "Primera", "Estudio")
+        agregar_tarea(tareas, "Segunda", "Estudio")
+        agregar_tarea(tareas, "Tercera", "Estudio")
+
+        eliminar_tarea(tareas, 2)
+
+        self.assertEqual([tarea["id"] for tarea in tareas], [1, 3])
 
     def test_pendientes_filtra_por_categoria_sin_distinguir_mayusculas(self):
         tareas = []
