@@ -26,6 +26,8 @@ class TestTasks(unittest.TestCase):
         agregar_tarea(tareas, "Cocinar", "Hogar")
 
         self.assertEqual(pendientes(tareas, "eSTUDIO"), [estudio])
+        self.assertEqual(pendientes(tareas, " Estudio "), [estudio])
+        self.assertEqual(pendientes(tareas, "Inexistente"), [])
 
 
 if __name__ == "__main__":

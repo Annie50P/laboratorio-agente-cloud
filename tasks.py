@@ -27,5 +27,5 @@ def pendientes(tareas, categoria=None):
     tareas_pendientes = [t for t in tareas if not t["completada"]]
     if categoria is None:
         return tareas_pendientes
-    categoria = categoria.casefold()
+    categoria = categoria.strip().casefold()
     return [t for t in tareas_pendientes if t["categoria"].casefold() == categoria]
